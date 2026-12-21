@@ -3,8 +3,10 @@ const model = require('../models/poduct-model')
 
 async function getAllProducts(req,res){
     try{
-    const result = await model.find({})
-     return res.status(200).json({message:"Products Fetched Sucessfully!",result})
+    const name = req.query.name;
+    const filter = name? {name:{$regex:name,$options:'i'}}:{}
+    const result = await model.find(filter)
+     return res.status(200).json({message:"Products Fetched Sucessfully!",result,"totalRecords:":result.length})
     }catch(err){
         console.log(err)
     }
